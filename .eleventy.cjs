@@ -1,6 +1,7 @@
 const htmlmin = require('html-minifier');
 const EleventyVitePlugin = require('@11ty/eleventy-plugin-vite');
 const glslifyPlugin = require('vite-plugin-glslify').default;
+const markdownIt = require('markdown-it');
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.setServerOptions({
@@ -14,6 +15,12 @@ module.exports = function (eleventyConfig) {
       root: 'src',
       plugins: [glslifyPlugin()],
     },
+  });
+
+  // Text pages render the same Markdown files served to agents from public/.
+  const md = markdownIt({ html: false, linkify: false, typographer: false });
+  eleventyConfig.setPugOptions({
+    filters: { markdown: (text) => md.render(text) },
   });
 
   eleventyConfig.addPassthroughCopy('public');

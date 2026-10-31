@@ -1,0 +1,34 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title #{title} – Mathis Humbert
+    meta(name="description" content=description)
+    meta(name="author" content="Mathis Humbert")
+    meta(name="robots" content="index, follow")
+    link(rel="canonical" href=`https://mathishumbert.com${page.url}`)
+    link(rel="alternate" type="text/markdown" href=markdown)
+    link(rel="icon" type="image/ico" sizes="256x256" href="/favico.ico")
+    meta(name="theme-color" content="#cef571")
+    meta(property="og:type" content="website")
+    meta(property="og:site_name" content="Mathis Humbert")
+    meta(property="og:url" content=`https://mathishumbert.com${page.url}`)
+    meta(property="og:title" content=`${title} – Mathis Humbert`)
+    meta(property="og:description" content=description)
+    meta(property="og:image" content="https://mathishumbert.com/og-image.png")
+    link(rel="stylesheet" href="/src/styles/page.scss")
+    include analytics.pug
+
+  body
+    noscript
+      iframe(src="https://www.googletagmanager.com/ns.html?id=GTM-WMN58XLN" height="0" width="0" style="display:none;visibility:hidden")
+
+    .page
+      nav.page__nav
+        a(href="/") Mathis Humbert
+        a(href="/about/") About
+        a(href="/contact/") Contact
+        a(href="/privacy/") Privacy
+      main.page__content
+        block content

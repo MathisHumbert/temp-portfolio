@@ -12,6 +12,7 @@ link(rel="canonical" href="https://mathishumbert.com/")
 link(rel="me" href="https://github.com/MathisHumbert")
 link(rel="me" href="https://www.linkedin.com/in/mathis-humbert-1612ba1b5/")
 link(rel="me" href="https://x.com/Mathis1Humbert")
+link(rel="alternate" type="text/markdown" href="/index.md")
 
 link(rel="apple-touch-icon" sizes="256x256" href="/favico.ico")
 link(rel="icon" type="image/ico" sizes="256x256" href="/favico.ico")
@@ -40,6 +41,34 @@ script(type="application/ld+json").
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mathishumbert.com/#organization",
+        "name": "Mathis Humbert",
+        "description": "Freelance creative development practice of Mathis Humbert: front-end development, interactive animation and 3D/WebGL websites for agencies, startups and companies worldwide.",
+        "url": "https://mathishumbert.com/",
+        "logo": "https://mathishumbert.com/og-image.png",
+        "email": "mathishumbert71@gmail.com",
+        "founder": { "@id": "https://mathishumbert.com/#person" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Montréal",
+          "addressRegion": "QC",
+          "addressCountry": "CA"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "mathishumbert71@gmail.com",
+          "url": "https://mathishumbert.com/contact/",
+          "areaServed": "Worldwide"
+        },
+        "sameAs": [
+          "https://github.com/MathisHumbert",
+          "https://www.linkedin.com/in/mathis-humbert-1612ba1b5/",
+          "https://x.com/Mathis1Humbert"
+        ]
+      },
       {
         "@type": "Person",
         "@id": "https://mathishumbert.com/#person",
@@ -94,24 +123,9 @@ script(type="application/ld+json").
         "name": "Mathis Humbert – Creative Developer & Front-End Developer",
         "inLanguage": "en",
         "mainEntity": { "@id": "https://mathishumbert.com/#person" },
-        "dateModified": "2026-09-26"
+        "dateModified": "2026-10-31"
       }
     ]
   }
 
-//- Google Tag Manager
-script.
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WMN58XLN');
-
-//- Google Analytics
-script(async src="https://www.googletagmanager.com/gtag/js?id=G-4SJ7EX357Y")
-script.
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-4SJ7EX357Y');
+include analytics.pug
