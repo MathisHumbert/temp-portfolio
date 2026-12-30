@@ -13,6 +13,8 @@ He usually works hand in hand with designers and studios, either as a long-term 
 - [Lisson Gallery](https://lisson.com/)
 - [Sam Bassett](https://www.sambassett.studio/)
 - [Wolverine Worldwide](https://wolverineworldwide.com/) (with Locomotive)
+- [Vega](https://drinkvega.com/) (with Locomotive)
+- [Veer](https://veersleep.com/) (with Locomotive)
 - [Preymaker](https://preymaker.com/)
 - [Ethan & Tom](https://ethanandtom.com/)
 - [Local Studio](https://localstudio.fr/)
@@ -20,7 +22,7 @@ He usually works hand in hand with designers and studios, either as a long-term 
 
 ## Recognition
 
-His projects have received Awwwards Site of the Day four times, the Awwwards Developer Award four times, FWA of the Day twice and CSS Design Awards Website of the Day twice.
+His projects have received Awwwards Site of the Day five times, the Awwwards Developer Award five times, FWA of the Day twice and CSS Design Awards Website of the Day twice.
 
 ## Tools
 

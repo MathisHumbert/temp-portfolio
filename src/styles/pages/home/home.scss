@@ -32,7 +32,7 @@
   margin-top: -4rem;
 
   @include media("<phone") {
-    margin-top: 10rem;
+    margin-top: 23rem;
     font-size: 10rem;
     letter-spacing: calc(-10rem * 0.05);
   }
@@ -55,7 +55,11 @@
   }
 
   @include media("<phone") {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     margin-left: 0;
+    clip-path: inset(50%);
   }
 }
 
@@ -96,7 +100,11 @@
   }
 
   @include media("<phone") {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     margin-left: 0;
+    clip-path: inset(50%);
   }
 }
 
@@ -210,7 +218,41 @@
   }
 }
 
+.home__infos__link--contact {
+  position: absolute;
+  right: 4.5rem;
+
+  @include media("<phone") {
+    position: static;
+  }
+}
+
+.home__infos__link--email {
+  position: relative;
+  overflow: visible;
+  overflow-y: clip;
+  white-space: nowrap;
+
+  a {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.home__infos__link__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .home__infos__work {
+  display: flex;
+  gap: 4.5rem;
+}
+
+.home__infos__work__group {
   display: flex;
   flex-direction: column;
 }
@@ -219,20 +261,9 @@
   @extend %text;
 }
 
-.home__infos__work__line {
-  display: flex;
-  gap: 0.5rem;
-}
-
 .home__infos__work__link {
   @extend %text;
 
   color: $color-perfume;
   width: fit-content;
-}
-
-.home__infos__work__company {
-  @extend %text;
-
-  color: $color-perfume;
 }

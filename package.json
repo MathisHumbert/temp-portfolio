@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "clean": "rm -rf _site",
-    "dev": "yarn run clean && eleventy --config=.eleventy.cjs --serve --incremental",
-    "build": "yarn run clean && eleventy --config=.eleventy.cjs",
-    "test": "yarn build && node --test \"test/*.test.js\""
+    "dev": "npm run clean && eleventy --config=.eleventy.cjs --serve --incremental",
+    "build": "npm run clean && eleventy --config=.eleventy.cjs",
+    "test": "npm run build && node --test \"test/*.test.js\""
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",
@@ -27,7 +27,7 @@
     "auto-bind": "^5.0.1",
     "events": "^3.3.0",
     "fontfaceobserver": "^2.3.0",
-    "gsap": "^3.12.2",
+    "gsap": "^3.15.1",
     "imagesloaded": "^5.0.0",
     "include-media": "^2.0.0",
     "lodash": "^4.17.21",

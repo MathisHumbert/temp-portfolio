@@ -1,4 +1,4 @@
-// Checks the built site in _site/. Run `yarn build` first (`yarn test` does).
+// Checks the built site in _site/. Run `npm run build` first (`npm test` does).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';

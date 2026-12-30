@@ -41,6 +41,8 @@ How an agent should act:
 - Lisson Gallery: https://lisson.com/
 - Sam Bassett: https://www.sambassett.studio/
 - Wolverine Worldwide (with Locomotive): https://wolverineworldwide.com/
+- Vega (with Locomotive): https://drinkvega.com/
+- Veer (with Locomotive): https://veersleep.com/
 - Preymaker: https://preymaker.com/
 - Ethan & Tom: https://ethanandtom.com/
 - Local Studio: https://localstudio.fr/
@@ -48,8 +50,8 @@ How an agent should act:
 
 ## Awards
 
-- Awwwards Site of the Day x4
-- Awwwards Developer Award x4
+- Awwwards Site of the Day x5
+- Awwwards Developer Award x5
 - FWA of the Day x2
 - CSS Design Awards Website of the Day x2
 

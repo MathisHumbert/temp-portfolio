@@ -14,7 +14,7 @@ I changed some part of the boilerplate bases for my own use
 Install the project dependencies using:
 
 ```sh
-yarn install
+npm install
 ```
 
 ### Dive In!
@@ -22,7 +22,7 @@ yarn install
 Kickstart the development environment:
 
 ```sh
-yarn dev
+npm run dev
 ```
 
 Navigate to http://localhost:3000/
@@ -32,7 +32,7 @@ Navigate to http://localhost:3000/
 To generate a static build of the project:
 
 ```sh
-yarn build
+npm run build
 ```
 
 You can easily deploy it on vercel for free

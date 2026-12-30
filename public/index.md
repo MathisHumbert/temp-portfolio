@@ -11,6 +11,8 @@ His expertise spans pixel-perfect integration, interactive animations, performan
 - [Lisson Gallery](https://lisson.com/)
 - [Sam Bassett](https://www.sambassett.studio/)
 - [Wolverine Worldwide](https://wolverineworldwide.com/) (with Locomotive)
+- [Vega](https://drinkvega.com/) (with Locomotive)
+- [Veer](https://veersleep.com/) (with Locomotive)
 - [Preymaker](https://preymaker.com/)
 - [Ethan & Tom](https://ethanandtom.com/)
 - [Local Studio](https://localstudio.fr/)
@@ -18,8 +20,8 @@ His expertise spans pixel-perfect integration, interactive animations, performan
 
 ## Awards
 
-- Awwwards Site of the Day x4
-- Awwwards Developer Award x4
+- Awwwards Site of the Day x5
+- Awwwards Developer Award x5
 - FWA of the Day x2
 - CSS Design Awards Website of the Day x2
 

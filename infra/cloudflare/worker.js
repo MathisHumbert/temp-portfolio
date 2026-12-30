@@ -1,11 +1,5 @@
-// CloudFront Function (runtime cloudfront-js-2.0).
-// Associate it with BOTH the viewer-request and viewer-response events of the
-// default cache behavior. See infra/cloudfront/README.md.
-//
-// viewer-request:  negotiates text/markdown vs text/html for site pages
-//                  (https://acceptmarkdown.com/) and rewrites the URI to the
-//                  Markdown twin, or answers a Markdown 404 / 406 directly.
-// viewer-response: sets Content-Type on .md files and Vary: Accept on pages.
+// Cloudflare Worker in front of the static assets of _site/.
+// Negotiates text/markdown vs text/html for site pages (https://acceptmarkdown.com/).
 
 var SITE = 'https://mathishumbert.com';
 
@@ -101,68 +95,57 @@ function negotiate(acceptHeader) {
   return md.index < html.index ? 'markdown' : 'html';
 }
 
-function onViewerRequest(request) {
-  if (hasExtension(request.uri) && !/\/index\.html$/.test(request.uri)) {
-    return request;
-  }
-  var accept = request.headers.accept ? request.headers.accept.value : '';
-  var choice = negotiate(accept);
-  var markdownUri = PAGES[normalizePath(request.uri)];
+function textResponse(body, status, contentType) {
+  return new Response(body, {
+    status,
+    headers: {
+      'Content-Type': contentType,
+      'Cache-Control': 'no-store',
+      Vary: 'Accept',
+    },
+  });
+}
 
-  if (choice === 'markdown') {
-    if (markdownUri) {
-      request.uri = markdownUri;
-      return request;
+function withVaryAccept(response) {
+  const negotiated = new Response(response.body, response);
+  negotiated.headers.append('Vary', 'Accept');
+
+  return negotiated;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (hasExtension(url.pathname) && !url.pathname.endsWith('/index.html')) {
+      return env.ASSETS.fetch(request);
     }
-    return {
-      statusCode: 404,
-      statusDescription: 'Not Found',
-      headers: {
-        'content-type': { value: MARKDOWN_TYPE },
-        vary: { value: 'Accept' },
-        'cache-control': { value: 'no-store' },
-      },
-      body: { encoding: 'text', data: NOT_FOUND_MARKDOWN },
-    };
-  }
 
-  if (choice === 'none' && markdownUri) {
-    return {
-      statusCode: 406,
-      statusDescription: 'Not Acceptable',
-      headers: {
-        'content-type': { value: 'text/plain; charset=utf-8' },
-        vary: { value: 'Accept' },
-        'cache-control': { value: 'no-store' },
-      },
-      body: { encoding: 'text', data: NOT_ACCEPTABLE_TEXT },
-    };
-  }
+    const choice = negotiate(request.headers.get('Accept'));
+    const markdownPath = PAGES[normalizePath(url.pathname)];
 
-  return request;
-}
-
-function onViewerResponse(request, response) {
-  var uri = request.uri;
-  var isMarkdown = /\.md$/.test(uri);
-
-  if (isMarkdown) {
-    response.headers['content-type'] = { value: MARKDOWN_TYPE };
-  }
-
-  if (isMarkdown || PAGES[normalizePath(uri)]) {
-    var vary = response.headers.vary ? response.headers.vary.value : '';
-    if (!/(^|,)\s*accept\s*(,|$)/i.test(vary)) {
-      response.headers.vary = { value: vary ? 'Accept, ' + vary : 'Accept' };
+    if (choice === 'markdown' && !markdownPath) {
+      return textResponse(NOT_FOUND_MARKDOWN, 404, MARKDOWN_TYPE);
     }
-  }
 
-  return response;
-}
+    if (choice === 'markdown') {
+      const markdownUrl = new URL(markdownPath, url);
 
-function handler(event) {
-  if (event.context.eventType === 'viewer-response') {
-    return onViewerResponse(event.request, event.response);
-  }
-  return onViewerRequest(event.request);
-}
+      return withVaryAccept(await env.ASSETS.fetch(new Request(markdownUrl, request)));
+    }
+
+    if (choice === 'none' && markdownPath) {
+      return textResponse(NOT_ACCEPTABLE_TEXT, 406, 'text/plain; charset=utf-8');
+    }
+
+    const response = await env.ASSETS.fetch(request);
+
+    if (response.status === 404) {
+      const homepage = await env.ASSETS.fetch(new URL('/', url));
+
+      return new Response(homepage.body, { status: 404, headers: homepage.headers });
+    }
+
+    return markdownPath ? withVaryAccept(response) : response;
+  },
+};

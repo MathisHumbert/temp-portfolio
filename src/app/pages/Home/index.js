@@ -3,6 +3,7 @@ import SplitType from "split-type";
 
 import Page from "../../classes/Page";
 import { Detection } from "../../classes/Detection";
+import CopyEmail from "../../components/CopyEmail";
 import { expoOut } from "../../utils/easing";
 import { each, map } from "../../utils/dom";
 
@@ -40,6 +41,7 @@ export default class Home extends Page {
         title: ".home__title span span span",
         links: ".home__infos__link a",
         linksChars: null,
+        email: ".home__infos__link--email",
         projects: ".home__infos__work__link",
         projectsChars: null,
       },
@@ -48,6 +50,8 @@ export default class Home extends Page {
 
   create() {
     super.create();
+
+    this.copyEmail = new CopyEmail({ element: this.elements.email });
 
     this.elements.linksChars = map(
       this.elements.links,
